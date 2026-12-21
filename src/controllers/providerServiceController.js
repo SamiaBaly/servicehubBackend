@@ -242,3 +242,13 @@ const deleteService = async (req, res) => {
     });
   }
 };
+
+
+
+// Export provider service controllers
+module.exports = {
+  getMyServices,
+  createService,
+  updateService,
+  deleteService,
+};
