@@ -2,6 +2,8 @@
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./src/config/db");
+require("./src/models/User");
+require("./src/models/Service");
 
 const authRoutes = require("./src/routes/authRoutes");
 const customerDashboardRoutes = require("./src/routes/customerDashboardRoutes");
@@ -17,6 +19,8 @@ const providerProfileRoutes = require("./src/routes/providerProfileRoutes");
 const providerSettingsRoutes = require("./src/routes/providerSettingsRoutes");
 const adminDashboardRoutes = require("./src/routes/adminDashboardRoutes");
 const adminUserRoutes = require("./src/routes/adminUserRoutes");
+const adminProviderRoutes = require("./src/routes/adminProviderRoutes");
+const adminServiceRoutes = require("./src/routes/adminServiceRoutes");
 const path = require("path");
 
 const {
@@ -66,6 +70,8 @@ app.use("/api/provider/settings", providerSettingsRoutes);
 // Admin Dashboard Routes
 app.use("/api/admin/dashboard", adminDashboardRoutes);
 app.use("/api/admin/users", adminUserRoutes);
+app.use("/api/admin/providers", adminProviderRoutes);
+app.use("/api/admin/services", adminServiceRoutes);
 
 
 
