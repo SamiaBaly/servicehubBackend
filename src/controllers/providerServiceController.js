@@ -204,12 +204,13 @@ const updateService = async (req, res) => {
   }
 };
 
-// Delete a service (soft delete)
+
+// Permanently delete a service
 const deleteService = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const service = await Service.findOne({
+    const service = await Service.findOneAndDelete({
       _id: id,
       provider: req.user._id,
     });
@@ -221,20 +222,9 @@ const deleteService = async (req, res) => {
       });
     }
 
-    if (!service.isActive) {
-      return res.status(400).json({
-        success: false,
-        message: "This service is already deleted.",
-      });
-    }
-
-    service.isActive = false;
-
-    await service.save();
-
     return res.status(200).json({
       success: true,
-      message: "Service deleted successfully.",
+      message: "Service permanently deleted from database.",
     });
   } catch (error) {
     console.error("Delete Provider Service Error:", error);
@@ -251,11 +241,4 @@ const deleteService = async (req, res) => {
       message: "Failed to delete service.",
     });
   }
-};
-
-module.exports = {
-  getMyServices,
-  createService,
-  updateService,
-  deleteService,
 };

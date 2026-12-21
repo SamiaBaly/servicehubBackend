@@ -15,6 +15,7 @@ const providerServiceRoutes = require("./src/routes/providerServiceRoutes");
 const providerBookingRoutes = require("./src/routes/providerBookingRoutes");
 const providerProfileRoutes = require("./src/routes/providerProfileRoutes");
 const providerSettingsRoutes = require("./src/routes/providerSettingsRoutes");
+const adminDashboardRoutes = require("./src/routes/adminDashboardRoutes");
 const path = require("path");
 
 const {
@@ -59,6 +60,10 @@ app.use("/api/provider/services", providerServiceRoutes);
 app.use("/api/provider/bookings", providerBookingRoutes);
 app.use("/api/provider/profile", providerProfileRoutes);
 app.use("/api/provider/settings", providerSettingsRoutes);
+
+
+// Admin Dashboard Routes
+app.use("/api/admin/dashboard", adminDashboardRoutes);
 
 
 
