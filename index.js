@@ -21,6 +21,7 @@ const adminDashboardRoutes = require("./src/routes/adminDashboardRoutes");
 const adminUserRoutes = require("./src/routes/adminUserRoutes");
 const adminProviderRoutes = require("./src/routes/adminProviderRoutes");
 const adminServiceRoutes = require("./src/routes/adminServiceRoutes");
+const adminBookingRoutes = require("./src/routes/adminBookingRoutes");
 const path = require("path");
 
 const {
@@ -72,6 +73,7 @@ app.use("/api/admin/dashboard", adminDashboardRoutes);
 app.use("/api/admin/users", adminUserRoutes);
 app.use("/api/admin/providers", adminProviderRoutes);
 app.use("/api/admin/services", adminServiceRoutes);
+app.use("/api/admin/bookings", adminBookingRoutes);
 
 
 
