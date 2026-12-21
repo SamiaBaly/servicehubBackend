@@ -37,6 +37,24 @@ const createBooking = async (req, res) => {
       });
     }
 
+    // Check for an existing active booking
+    const existingBooking = await Booking.findOne({
+      customer: req.user._id,
+      service: service._id,
+      status: {
+        $in: ["PENDING", "CONFIRMED", "IN_PROGRESS"],
+      },
+    });
+
+    if (existingBooking) {
+      return res.status(409).json({
+        success: false,
+        message:
+          "You already have an active booking for this service. Complete or cancel your existing booking before booking again.",
+        existingBooking,
+      });
+    }
+
     // Validate booking date
     const selectedDate = new Date(bookingDate);
 
@@ -97,7 +115,6 @@ const createBooking = async (req, res) => {
     });
   }
 };
-
 
 // @desc    Get customer's bookings
 // @route   GET /api/bookings/my-bookings

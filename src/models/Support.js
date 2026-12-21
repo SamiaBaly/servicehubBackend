@@ -34,6 +34,11 @@ const supportSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    assignedModerator: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
   },
   { timestamps: true }
 );
